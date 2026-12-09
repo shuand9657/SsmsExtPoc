@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <Commands package="guidPackage">
+    <Menus>
+      <Menu guid="guidCmdSet" id="PocMenu" priority="0x0100" type="Menu">
+        <Parent guid="guidCmdSet" id="ToolsMenuGroup" />
+        <Strings>
+          <ButtonText>SSMS Ext PoC</ButtonText>
+        </Strings>
+      </Menu>
+    </Menus>
+
+    <Groups>
+      <Group guid="guidCmdSet" id="ToolsMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+      <Group guid="guidCmdSet" id="PocMenuGroup" priority="0x0100">
+        <Parent guid="guidCmdSet" id="PocMenu" />
+      </Group>
+    </Groups>
+
+    <Buttons>
+      <Button guid="guidCmdSet" id="cmdShowConnection" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="PocMenuGroup" />
+        <Strings>
+          <ButtonText>顯示目前連線</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="cmdFormatSql" priority="0x0101" type="Button">
+        <Parent guid="guidCmdSet" id="PocMenuGroup" />
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <ButtonText>格式化 SQL (Ctrl+Alt+F)</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="cmdCompletionSpike" priority="0x0102" type="Button">
+        <Parent guid="guidCmdSet" id="PocMenuGroup" />
+        <Strings>
+          <ButtonText>補完測試 (Spike)</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="cmdToggleCompletion" priority="0x0103" type="Button">
+        <Parent guid="guidCmdSet" id="PocMenuGroup" />
+        <Strings>
+          <ButtonText>使用 PoC 補完（取代原生 IntelliSense）</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="cmdRefreshCompletion" priority="0x0104" type="Button">
+        <Parent guid="guidCmdSet" id="PocMenuGroup" />
+        <Strings>
+          <ButtonText>重新整理補完快取</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="cmdToggleAutoAlias" priority="0x0105" type="Button">
+        <Parent guid="guidCmdSet" id="PocMenuGroup" />
+        <Strings>
+          <ButtonText>選擇資料表時自動加上別名</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <KeyBindings>
+    <KeyBinding guid="guidCmdSet" id="cmdFormatSql" editor="guidVSStd97" key1="F" mod1="Control Alt" />
+  </KeyBindings>
+
+  <Symbols>
+    <GuidSymbol name="guidPackage" value="{98f8cc5f-e3b6-47de-b3f7-cfa0031971ba}" />
+    <GuidSymbol name="guidCmdSet" value="{4b6ec31c-edb6-417c-a9f3-7d47dcd72864}">
+      <IDSymbol name="ToolsMenuGroup" value="0x1000" />
+      <IDSymbol name="PocMenu" value="0x1001" />
+      <IDSymbol name="PocMenuGroup" value="0x1002" />
+      <IDSymbol name="cmdShowConnection" value="0x0100" />
+      <IDSymbol name="cmdFormatSql" value="0x0101" />
+      <IDSymbol name="cmdCompletionSpike" value="0x0102" />
+      <IDSymbol name="cmdToggleCompletion" value="0x0103" />
+      <IDSymbol name="cmdRefreshCompletion" value="0x0104" />
+      <IDSymbol name="cmdToggleAutoAlias" value="0x0105" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

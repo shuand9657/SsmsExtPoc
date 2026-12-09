@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "SSMS 19": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files (x86)\\Microsoft SQL Server Management Studio 19\\Common7\\IDE\\Ssms.exe",
+      "commandLineArgs": "/log"
+    }
+  }
+}

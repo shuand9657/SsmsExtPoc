@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="SsmsExtPoc.98f8cc5f-e3b6-47de-b3f7-cfa0031971ba" Version="0.1.0" Language="en-US" Publisher="Andy" />
+    <DisplayName>SSMS Ext PoC</DisplayName>
+    <Description xml:space="preserve">SSMS 19 extension proof of concept</Description>
+  </Metadata>
+  <Installation InstalledByMsi="true">
+    <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="[15.0,17.0)" />
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="[4.7.2,)" />
+  </Dependencies>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="SsmsExtPoc.pkgdef" />
+  </Assets>
+</PackageManifest>

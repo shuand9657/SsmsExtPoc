@@ -1,0 +1,63 @@
+<Project>
+
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>SsmsExtPoc</RootNamespace>
+    <AssemblyName>SsmsExtPoc</AssemblyName>
+    <UseWindowsForms>true</UseWindowsForms>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <GeneratePkgDefFile>true</GeneratePkgDefFile>
+    <UseCodebase>true</UseCodebase>
+    <CreateVsixContainer>false</CreateVsixContainer>
+    <DeployExtension>false</DeployExtension>
+    <IncludeAssemblyInVSIXContainer>false</IncludeAssemblyInVSIXContainer>
+    <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
+
+    <SsmsDir Condition="'$(SsmsDir)' == ''">C:\Program Files (x86)\Microsoft SQL Server Management Studio 19\Common7\IDE</SsmsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.14.2120" PrivateAssets="all" />
+    <!-- 15.9 = SSMS 19 內建的 VS Shell 版本；只取編譯參考，執行時使用 SSMS 自帶組件 -->
+    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="15.9.3" ExcludeAssets="runtime" PrivateAssets="all" />
+    <Reference Include="System.Design" />
+  </ItemGroup>
+
+  <!-- SSMS 內部組件（非公開 API，SSMS 版本升級時需重新驗證） -->
+  <ItemGroup>
+    <Reference Include="SqlWorkbench.Interfaces"><HintPath>$(SsmsDir)\SqlWorkbench.Interfaces.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.SqlServer.SqlTools.VSIntegration"><HintPath>$(SsmsDir)\Microsoft.SqlServer.SqlTools.VSIntegration.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.SqlServer.Management.Sdk.SqlStudio"><HintPath>$(SsmsDir)\Microsoft.SqlServer.Management.Sdk.SqlStudio.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.SqlServer.RegSvrEnum"><HintPath>$(SsmsDir)\Microsoft.SqlServer.RegSvrEnum.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.SqlServer.ConnectionInfo"><HintPath>$(SsmsDir)\Microsoft.SqlServer.ConnectionInfo.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.SqlServer.Management.SqlParser"><HintPath>$(SsmsDir)\Microsoft.SqlServer.Management.SqlParser.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.SqlServer.Management.SmoMetadataProvider"><HintPath>$(SsmsDir)\Microsoft.SqlServer.Management.SmoMetadataProvider.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.Data.SqlClient"><HintPath>$(SsmsDir)\Microsoft.Data.SqlClient.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.SqlServer.Smo"><HintPath>$(SsmsDir)\Microsoft.SqlServer.Smo.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.SqlServer.Management.Sdk.Sfc"><HintPath>$(SsmsDir)\Microsoft.SqlServer.Management.Sdk.Sfc.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.SqlServer.TransactSql.ScriptDom"><HintPath>$(SsmsDir)\Extensions\Application\Microsoft.SqlServer.TransactSql.ScriptDom.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <VSCTCompile Include="SsmsExtPoc.vsct">
+      <ResourceName>Menus.ctmenu</ResourceName>
+    </VSCTCompile>
+    <EmbeddedResource Update="VSPackage.resx">
+      <MergeWithCTO>true</MergeWithCTO>
+      <ManifestResourceName>VSPackage</ManifestResourceName>
+    </EmbeddedResource>
+    <None Update="extension.vsixmanifest" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+  <!-- VSSDK：編譯 .vsct → Menus.ctmenu、產生 .pkgdef -->
+  <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" Condition="Exists('$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets')" />
+
+</Project>
